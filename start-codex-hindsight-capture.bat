@@ -1,2 +1,3 @@
 @echo off
-powershell -ExecutionPolicy Bypass -File "%USERPROFILE%\.codex\hooks\hindsight\start-codex-hindsight-capture.ps1"
+echo This Windows integration has been retired. See README.md for cleanup steps. 1>&2
+exit /b 1

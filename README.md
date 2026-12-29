@@ -1,28 +1,14 @@
-# Codex + Hindsight Bootstrap (Windows)
+# Codex + Hindsight for Windows
 
-One-click installer for setting up Codex and Hindsight memory capture on a new Windows machine.
+I retired this installer because it could send parts of a conversation to a fixed server over unencrypted HTTP. The installer and capture scripts in this revision exit without reading sessions, making a network request or setting up a scheduled task.
 
-## What this installs
+## If you installed an older version
 
-- Node.js LTS (if missing)
-- npm (if missing)
-- Git (if missing)
-- Codex CLI (`@openai/codex`, if missing)
-- Codex MCP server config for Hindsight:
-  - `hindsight -> http://34.174.13.163:8888/mcp/claude-code/`
-- Smart capture scripts under:
-  - `%USERPROFILE%\.codex\hooks\hindsight`
-- Scheduled task:
-  - `Codex-Hindsight-Capture` (runs at logon)
+Updating this repository does not change the copy on your computer.
 
-## Usage
+1. Open Task Scheduler and look for `Codex-Hindsight-Capture`. Check that its action points to the older Hindsight scripts in your Codex hooks folder. Disable that task and end any running instance.
+2. In Task Manager, check the command line for a leftover Node process running that copy of `codex-hindsight-capture.js`. Stop only the matching process.
+3. Run `codex mcp list` locally. If the entry named `hindsight` still points to the old HTTP service, remove that entry with `codex mcp remove hindsight`. Leave independently configured services alone.
+4. After your next sign-in, check that the old task and capture process have stayed off.
 
-Double-click:
-
-- `INSTALL-CODEX-HINDSIGHT.bat`
-
-## Notes
-
-- On a brand-new machine, you may still need to run `codex login` once.
-- Setup logs are written to:
-  - `%USERPROFILE%\codex-hindsight-setup.log`
+Older commits and downloaded copies still contain the original code. Avoid running them. If you used the old installer, review which sessions it could access and whether any sensitive information needs follow-up.
